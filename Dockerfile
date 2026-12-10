@@ -8,7 +8,7 @@ COPY . .
 RUN CGO_ENABLED=0 GOTOOLCHAIN=local go build -trimpath -o bot ./cmd/bot
 
 # Runtime stage
-FROM alpine:3.24.4
+FROM alpine:3.25.0
 RUN apk upgrade --no-cache && apk add --no-cache ca-certificates
 WORKDIR /app
 COPY --from=builder /build/bot .
